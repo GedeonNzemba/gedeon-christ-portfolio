@@ -1,6 +1,5 @@
 import React, { FC } from 'react';
-import styled, { css } from 'styled-components';
-import Heading from './Heading';
+import styled from 'styled-components';
 
 interface PostProps {
     id: number;

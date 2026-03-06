@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import styled, { css } from 'styled-components';
 import '../../../App.css';
 
@@ -383,15 +383,6 @@ const Content = () => {
         top: 30%;
         right: 0;
     `
-    const IconWrapper = styled.div`
-        display: flex;
-        width: 3rem;
-        height: 3rem;
-        justify-content: center;
-        margin-bottom: 0.5rem;
-        padding-right: 1rem;
-    `
-
     // At 400px [ Gedeon Nzemba - Logo ], [ Contact Us - Icon ]
 
     return (

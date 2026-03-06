@@ -61,11 +61,6 @@ const Header = styled.div`
   width: 100%;
 `
 
-const Title = styled.h1`
-  font-size: 3rem;
-  margin: 0 0 1rem 0;
-`
-
 const BlogGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

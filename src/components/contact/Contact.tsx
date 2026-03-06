@@ -21,13 +21,7 @@ const FormContainer = styled.div`
   }
 `
 
-const Title = styled.h1`
-  font-size: 3rem;
-  margin-bottom: 2rem;
-  font-family: "Rubik", sans-serif;
-  font-weight: 600;
-  color: #fff;
-`
+
 
 const StyledForm = styled.form`
   display: flex;

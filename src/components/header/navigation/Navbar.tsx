@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import styled, { css } from "styled-components";
+import styled from "styled-components";
 import "../../../App.css";
-import Switch from "../../../recycle/Switcher";
 import Button from "../../../recycle/Button";
 import NavItem from "./NavItem";
 import DarkMode from "../../darkmode/DarkMode";
@@ -9,7 +8,6 @@ import Sidebar from "../responsive/Sidebar";
 import { RiMenu3Line } from 'react-icons/ri';
 
 function Navbar() {
-  const [isOn, setIsOn] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const Container = styled.nav`
