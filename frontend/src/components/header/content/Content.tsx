@@ -16,6 +16,7 @@ const Content = () => {
         left: 0;
 
         @media (max-width: 899px) {
+            justify-content: space-evenly;
             align-items: center;
             flex-direction: column-reverse;
         }
@@ -33,8 +34,10 @@ const Content = () => {
         display: flex;
         flex-direction: column;
         justify-content: center;
+        position: relative;
         width: 100%;
         height: auto;
+
         // border: 1px solid red;
 
         @media (max-width: 899px) {
@@ -46,6 +49,7 @@ const Content = () => {
                 @media (max-width: 1279px) {
                     display: none;
                 }
+                border: 5px solid red;
             `
         }
 
@@ -54,37 +58,46 @@ const Content = () => {
                 @media (max-width: 1279px) {
                     width: min-content;
                 }
+
+                @media (max-width: 899px) {
+            display: block;
+            z-index: 99;
+            transform: translateY(15%);
+        }
             `
         }
 
         ${$props => $props.$content &&
             css`
+                padding-left: 12rem;
                 @media (max-width: 1279px) {
                     align-items: center;
                     width: 87%;
+                    padding-left: 6rem;
                 }
             `
         }
 
     `
 
-    const H3 = styled.h3<{ $mobile?: boolean; $hide_on_mobile?: boolean}>`
+    const H3 = styled.h3<{ $mobile?: boolean; $hide_on_mobile?: boolean }>`
         font-family: "Source Code Pro", monospace;
         font-weight: 500;
         font-size: 2rem;
         color: rgba(255, 255, 255, 0.7);
         text-transform: uppercase;
-        line-height: 1.5rem;
+        line-height: 2.5rem;
+        letter-spacing: 0.2rem;
         max-width: 60%;
-        padding-left: 12rem;
         margin-bottom: 1.8rem;
 
         @media (max-width: 1279px) {
             line-height: 2.5rem;
+            max-width: 80%;
         }
 
         @media (max-width: 1024px) {
-            padding-left: 6rem;
+            max-width: 95%;
         }
 
         @media (max-width: 899px) {
@@ -92,8 +105,6 @@ const Content = () => {
             z-index: 99;
             padding-left: 0;
         }
-
-       
 
         ${$props => $props.$hide_on_mobile &&
             css`
@@ -110,7 +121,7 @@ const Content = () => {
 
             @media (max-width: 899px)  {
                 position: absolute;
-                top: 10.5rem;
+                top: 15.5rem;
                 left: 50%;
                 transform: translate(-50%, -50%);
                 width: 87%;
@@ -136,14 +147,18 @@ const Content = () => {
         flex-wrap: wrap;
         max-width: 50%;
         line-height: 5rem;
-        padding-left: 12rem;
+        letter-spacing: 0.2rem;
 
-         @media (max-width: 1024px) {
-            padding-left: 6rem;
+        @media (max-width: 1279px) {
+            max-width: 70%;
+        }
+
+        @media (max-width: 1024px) {
+            max-width: 95%;
         }
 
         @media (max-width: 899px) {
-            max-width: 80%;
+            max-width: 98%;
             z-index: 99;
             padding-left: 0;
         }
@@ -163,22 +178,29 @@ const Content = () => {
         }
     `
 
-    const Wrapper = styled.div`
+    const Wrapper = styled.div<{ $rightSection?: boolean }>`
         border-left: 0.4rem  solid rgba(255, 255, 255, 0.7);
         padding-left: 1rem;
-        max-width: 14rem;
-        margin: 5rem 0 0 12rem;
+        max-width: 25rem;
+        margin: 5rem 0 0 0;
+
+        ${$props => $props.$rightSection && css`
+            position: absolute;
+            bottom: 3.5rem;
+            right: 12rem;
+            max-width: 30rem;
+        `}
 
         @media (max-width: 1279px) {
-            max-width: 15rem;
+            max-width: 27rem;
         }
 
         @media (max-width: 1024px) {
-            margin: 5rem 0 0 6rem;
+            margin: 5rem 0 0 0rem;
         }
 
         @media (max-width: 899px) {
-            max-width: 54%;
+            max-width: 70%;
             z-index: 99;
             margin: 5rem 0 0 0;
         }
@@ -215,7 +237,7 @@ const Content = () => {
         }
 
          @media (max-width: 768px) {
-            width: 42rem
+            width: 42rem;
             height: auto;
         }
 
@@ -229,6 +251,18 @@ const Content = () => {
 
     `
 
+    const Link = styled.a`
+        font-family: "Source Code Pro", monospace;
+        font-weight: 400;
+        font-size: 1.2rem;
+        display: flex;
+        width: 3rem;
+        height: 3rem;
+        justify-content: center;
+        margin-bottom: 0.5rem;
+        padding-right: 1rem;
+    `
+
     const Graphic = styled.img<{ $dash?: boolean; $ball?: boolean; $person?: boolean; $leftCircle?: boolean; $rightCircle?: boolean; $smallBall?: boolean; $cvButton?: boolean; $xBig?: boolean; $xSmall?: boolean; $icon?: boolean; }>`
         object-fit: contain;
         position: absolute;
@@ -239,6 +273,13 @@ const Content = () => {
             height: 15rem;
             top: 20rem;
             left: -4rem;
+
+            @media (max-width: 899px) {
+                top: -10rem;
+                bottom: 0%;
+                width: 5rem;
+                height: 10rem;
+            }
 
             @media (max-width: 599px) {
                 width: 8rem;
@@ -283,7 +324,6 @@ const Content = () => {
             right: 38.5%;
             z-index: 999;
             height: 25rem;
-            // border: 1px solid red;
         `}
 
         ${$props => $props.$rightCircle &&
@@ -292,34 +332,35 @@ const Content = () => {
             right: 11%;
             z-index: 999;
             height: 25rem;
-            // border: 1px solid blue;
         `}
 
         ${$props => $props.$smallBall &&
             css`
-            top: 20rem;
-            right: 15%;
+            bottom: 55rem;
+            right: 30%;
+            width: 5.5rem;
+            height: 5.5rem;
             z-index: 999;
         `}
 
         ${$props => $props.$cvButton &&
             css`
-            top: 25rem;
-            right: 40%;
+            bottom: 40rem;
+            left: -15%;
             z-index: 999;
         `}
 
         ${$props => $props.$xBig &&
             css`
-            top: 10rem;
-            right: 45%;
+            bottom: 68rem;
+            left: 0%;
             z-index: 999;
         `}
 
         ${$props => $props.$xSmall &&
             css`
             bottom: 43.5rem;
-            right: 12%;
+            right: 20%;
             z-index: 999;
 
             @media (max-width: 1279px) {
@@ -329,8 +370,8 @@ const Content = () => {
 
         ${$props => $props.$icon &&
             css`
-            width: auto;
-            height: auto;
+            width: 2.5rem;
+            height: 2.5rem;
         `}
     `
 
@@ -341,8 +382,6 @@ const Content = () => {
         position: absolute;
         top: 30%;
         right: 0;
-        // border: 1px solid red;
-        
     `
     const IconWrapper = styled.div`
         display: flex;
@@ -357,71 +396,67 @@ const Content = () => {
 
     return (
         <>
-         <H3 $mobile>full-stack web developer</H3>
+            <H3 $mobile>Frontend Engineer</H3>
 
-         <Container>             
-            <Section $content>
-                <H3 $hide_on_mobile>full-stack web developer</H3>
-                <H1>gedeon nzemba</H1>
+            <Container>
+                <Section $content>
+                    <H3 $hide_on_mobile>Frontend Engineer</H3>
+                    <H1>gedeon nzemba</H1>
 
-                <Wrapper>
-                    <P>I'm a full-stack web developer and I work remotely from South America.</P>
-                </Wrapper>
+                    <Wrapper>
+                        <P>I build responsive and user-focused web applications using React, TypeScript, and modern frontend technologies.</P>
+                    </Wrapper>
 
-                <Graphic $dash src={require('../../../assets/dash_left.png')} />
-            </Section>
+                    <Graphic $dash src={require('../../../assets/dash_left.png')} />
+                </Section>
 
-            <Section $desktop>
+                <Section $desktop>
+                    {/* PORTRAIT IMAGE */}
+                    <Graphic $ball src={require('../../../assets/g.png')} />
 
-                <Graphic $ball src={require('../../../assets/circle_bg.png')} />
-                <Graphic $person src={require('../../../assets/gedeon.png')} />
+                    {/* ROUND BALL */}
+                    <Graphic $smallBall src={require('../../../assets/ball_left.png')} />
 
-                <Graphic $leftCircle src={require('../../../assets/cure_line_right.png')} />
-                <Graphic $rightCircle src={require('../../../assets/curve_line_left.png')} />
+                    {/* CV BUTTON */}
+                    <Graphic $cvButton src={require('../../../assets/cv_button.png')} />
 
-                <Graphic $smallBall src={require('../../../assets/ball_left.png')} />
-                <Graphic $cvButton src={require('../../../assets/cv_button.png')} />
-
-                <Graphic $xBig src={require('../../../assets/x_big.png')} />
-                <Graphic $xSmall src={require('../../../assets/x_small.png')} />
-
-                <IconContainer>
-                    <IconWrapper>
-                        <Graphic $icon src={require('../../../assets/icon1.png')} />
-                    </IconWrapper>
-                    <IconWrapper>
-                        <Graphic $icon src={require('../../../assets/icon2.png')} />
-                    </IconWrapper>
-                    <IconWrapper>
-                        <Graphic $icon src={require('../../../assets/icon3.png')} />
-                    </IconWrapper>
-                    <IconWrapper>
-                        <Graphic $icon src={require('../../../assets/icon4.png')} />
-                    </IconWrapper>
-                    <IconWrapper>
-                        <Graphic $icon src={require('../../../assets/icon5.png')} />
-                    </IconWrapper>
-                    <IconWrapper>
-                        <Graphic $icon src={require('../../../assets/icon6.png')} />
-                    </IconWrapper>
-                </IconContainer>
-            </Section>
-
-            {window.innerWidth > 899 && window.innerWidth <= 1279 && (
-                <Section>
-                    <GraphicSmall src={require('../../../assets/gedeon_tb.png')} />
-
+                    {/* X ICONS */}
                     <Graphic $xBig src={require('../../../assets/x_big.png')} />
                     <Graphic $xSmall src={require('../../../assets/x_small.png')} />
-                </Section>
-            )}
 
-            { window.innerWidth <= 899 && (
-                <Section $image>
-                    <GraphicSmall src={require('../../../assets/gedeon_tb.png')} />
+                    {/* SOCIAL MEDIA ICONS */}
+                    <IconContainer>
+                        <Link href="https://www.instagram.com/gedeon_christ/" target="_blank" rel="noopener noreferrer">
+                            <Graphic $icon src={require('../../../assets/icon3.png')} />
+                        </Link>
+                        <Link href="https://www.linkedin.com/in/nzemba/" target="_blank" rel="noopener noreferrer">
+                            <Graphic $icon src={require('../../../assets/icon7.png')} />
+                        </Link>
+                        <Link href="https://x.com/gcnzemba" target="_blank" rel="noopener noreferrer">
+                            <Graphic $icon src={require('../../../assets/icon4.png')} />
+                        </Link>
+                    </IconContainer>
+
+                    <Wrapper $rightSection>
+                        <P>Experienced in developing production platforms and collaborating with global teams across fintech and product environments.</P>
+                    </Wrapper>
                 </Section>
-            )}
-        </Container>
+
+                {window.innerWidth > 899 && window.innerWidth <= 1279 && (
+                    <Section>
+                        <GraphicSmall src={require('../../../assets/gedeon_tb.png')} />
+
+                        <Graphic $xBig src={require('../../../assets/x_big.png')} />
+                        <Graphic $xSmall src={require('../../../assets/x_small.png')} />
+                    </Section>
+                )}
+
+                {window.innerWidth <= 899 && (
+                    <Section $image>
+                        <GraphicSmall src={require('../../../assets/gedeon_tb.png')} />
+                    </Section>
+                )}
+            </Container>
         </>
 
     );
